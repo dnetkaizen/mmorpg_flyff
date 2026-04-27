@@ -1,0 +1,11 @@
+models/*.pt
+models/*.onnx
+training_data/images/
+training_data/labels/
+__pycache__/
+*.pyc
+.env
+*.egg-info/
+dist/
+.DS_Store
+Thumbs.db
