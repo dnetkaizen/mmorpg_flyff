@@ -1,0 +1,67 @@
+# Flyff Universe FWC — Game Profile for BOT-MMORPG-AI
+# Copy this file to: BOT-MMORPG-AI/game_profiles/flyff_fwc.yaml
+
+game_id: flyff_fwc
+display_name: "Flyff Universe FWC"
+url: "https://universe.flyff.com/play"
+platform: browser_chrome
+
+# Capture settings
+capture:
+  resolution: [1920, 1080]
+  region: full_screen        # capture entire screen
+  fps: 5                     # 5 FPS is enough for this game
+  resize_to: [640, 480]      # resize before saving to reduce storage
+
+# Model architecture
+model:
+  architecture: efficientnet_lstm
+  efficientnet_variant: b0
+  lstm_hidden: 512
+  lstm_layers: 2
+  dropout: 0.3
+
+# Training
+training:
+  epochs: 50
+  batch_size: 32
+  learning_rate: 0.0001
+  scheduler: cosine
+
+# Action space — keys used in Flyff FWC farming
+action_space:
+  mouse_move: true
+  left_click: true
+  right_click: false
+  keys:
+    - z          # follow / auto-attack
+    - tab        # select nearest target
+    - escape     # deselect / run away
+    - f1         # skill slot 1
+    - f2         # skill slot 2
+    - f3         # skill slot 3
+    - f4         # skill slot 4
+    - "1"        # hotbar 1
+    - "2"        # hotbar 2
+    - "3"        # hotbar 3
+
+# Regions of interest for the model
+# (helps focus attention on important UI areas)
+roi:
+  target_panel:
+    x_pct: [0.20, 0.80]
+    y_pct: [0.00, 0.14]
+  minimap:
+    x_pct: [0.85, 1.00]
+    y_pct: [0.00, 0.20]
+  skills_bar:
+    x_pct: [0.20, 0.80]
+    y_pct: [0.85, 1.00]
+
+# Notes for training data collection
+notes: |
+  - Farm in beginner areas (Small Aibatt, Young Lawolf zones)
+  - Avoid red-named mobs (aggressive/dangerous)
+  - Use Z key for auto-attack, Tab to select mobs
+  - Include both combat and movement sequences
+  - Minimum 30 min per recording session
